@@ -1415,6 +1415,10 @@ fn get_proc_address(symbol_name: &str) -> *const c_void {
         let symbol_name: CString = CString::new(symbol_name).unwrap();
         let symbol_ptr = symbol_name.as_ptr();
         let addr = wglGetProcAddress(symbol_ptr) as *const c_void;
+        let bad = matches!(addr as usize, 0 | 1 | 2 | 3) || addr as isize == -1;
+        if !bad {
+            return addr;
+        }
         if !addr.is_null() {
             return addr;
         }
