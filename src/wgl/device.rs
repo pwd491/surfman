@@ -33,7 +33,7 @@ use winapi::shared::minwindef::{self, FALSE, UINT};
 use winapi::shared::ntdef::HANDLE;
 use winapi::shared::windef::{HBRUSH, HDC, HWND};
 use winapi::shared::winerror;
-use winapi::shared::winerror::S_OK;
+use winapi::shared::winerror::{S_OK, ERROR_CLASS_ALREADY_EXISTS};
 use winapi::um::d3d11::{
     D3D11CreateDevice, ID3D11Device, ID3D11DeviceContext, ID3D11Texture2D,
     D3D11_BIND_RENDER_TARGET, D3D11_BIND_SHADER_RESOURCE, D3D11_RESOURCE_MISC_SHARED_KEYEDMUTEX,
@@ -48,6 +48,7 @@ use winapi::um::wingdi::{
 };
 use winapi::um::winuser::{self, COLOR_BACKGROUND, CS_OWNDC, MSG, WM_CLOSE};
 use winapi::um::winuser::{WNDCLASSA, WS_OVERLAPPEDWINDOW};
+use winapi::um::errhandlingapi::GetLastError;
 use winapi::Interface;
 use wio::com::ComPtr;
 
@@ -1367,7 +1368,12 @@ impl HiddenWindow {
                     lpszClassName: window_class_name,
                 };
                 let window_class_atom = winuser::RegisterClassA(&window_class);
-                assert_ne!(window_class_atom, 0);
+                if window_class_atom == 0 {
+                    assert_eq!(
+                        GetLastError(),
+                        ERROR_CLASS_ALREADY_EXISTS
+                    );
+                }
             }
 
             let window = winuser::CreateWindowExA(
