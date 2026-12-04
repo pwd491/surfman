@@ -36,16 +36,16 @@ type GLuint = c_uint;
 #[derive(Default)]
 pub(crate) struct WGLExtensionFunctions {
     pub(crate) CreateContextAttribsARB: Option<
-        unsafe extern "C" fn(hDC: HDC, shareContext: HGLRC, attribList: *const c_int) -> HGLRC,
+        unsafe extern "system" fn(hDC: HDC, shareContext: HGLRC, attribList: *const c_int) -> HGLRC,
     >,
-    pub(crate) GetExtensionsStringARB: Option<unsafe extern "C" fn(hdc: HDC) -> *const c_char>,
+    pub(crate) GetExtensionsStringARB: Option<unsafe extern "system" fn(hdc: HDC) -> *const c_char>,
     pub(crate) pixel_format_functions: Option<WGLPixelFormatExtensionFunctions>,
     pub(crate) dx_interop_functions: Option<WGLDXInteropExtensionFunctions>,
 }
 
 #[allow(non_snake_case)]
 pub(crate) struct WGLPixelFormatExtensionFunctions {
-    pub(crate) ChoosePixelFormatARB: unsafe extern "C" fn(
+    pub(crate) ChoosePixelFormatARB: unsafe extern "system" fn(
         hdc: HDC,
         piAttribIList: *const c_int,
         pfAttribFList: *const FLOAT,
@@ -53,7 +53,7 @@ pub(crate) struct WGLPixelFormatExtensionFunctions {
         piFormats: *mut c_int,
         nNumFormats: *mut UINT,
     ) -> BOOL,
-    pub(crate) GetPixelFormatAttribivARB: unsafe extern "C" fn(
+    pub(crate) GetPixelFormatAttribivARB: unsafe extern "system" fn(
         hdc: HDC,
         iPixelFormat: c_int,
         iLayerPlane: c_int,
@@ -65,11 +65,11 @@ pub(crate) struct WGLPixelFormatExtensionFunctions {
 
 #[allow(non_snake_case)]
 pub(crate) struct WGLDXInteropExtensionFunctions {
-    pub(crate) DXCloseDeviceNV: unsafe extern "C" fn(hDevice: HANDLE) -> BOOL,
+    pub(crate) DXCloseDeviceNV: unsafe extern "system" fn(hDevice: HANDLE) -> BOOL,
     pub(crate) DXLockObjectsNV:
-        unsafe extern "C" fn(hDevice: HANDLE, count: GLint, hObjects: *mut HANDLE) -> BOOL,
-    pub(crate) DXOpenDeviceNV: unsafe extern "C" fn(dxDevice: *mut c_void) -> HANDLE,
-    pub(crate) DXRegisterObjectNV: unsafe extern "C" fn(
+        unsafe extern "system" fn(hDevice: HANDLE, count: GLint, hObjects: *mut HANDLE) -> BOOL,
+    pub(crate) DXOpenDeviceNV: unsafe extern "system" fn(dxDevice: *mut c_void) -> HANDLE,
+    pub(crate) DXRegisterObjectNV: unsafe extern "system" fn(
         hDevice: HANDLE,
         dxResource: *mut c_void,
         name: GLuint,
@@ -77,10 +77,10 @@ pub(crate) struct WGLDXInteropExtensionFunctions {
         access: GLenum,
     ) -> HANDLE,
     pub(crate) DXSetResourceShareHandleNV:
-        unsafe extern "C" fn(dxResource: *mut c_void, shareHandle: HANDLE) -> BOOL,
+        unsafe extern "system" fn(dxResource: *mut c_void, shareHandle: HANDLE) -> BOOL,
     pub(crate) DXUnlockObjectsNV:
-        unsafe extern "C" fn(hDevice: HANDLE, count: GLint, hObjects: *mut HANDLE) -> BOOL,
-    pub(crate) DXUnregisterObjectNV: unsafe extern "C" fn(hDevice: HANDLE, hObject: HANDLE) -> BOOL,
+        unsafe extern "system" fn(hDevice: HANDLE, count: GLint, hObjects: *mut HANDLE) -> BOOL,
+    pub(crate) DXUnregisterObjectNV: unsafe extern "system" fn(hDevice: HANDLE, hObject: HANDLE) -> BOOL,
 }
 
 /// Information needed to create a context. Some APIs call this a "config" or a "pixel format".
